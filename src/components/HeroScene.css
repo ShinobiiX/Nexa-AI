@@ -1,0 +1,21 @@
+.canvas-wrapper {
+  width: 100%;
+  height: 560px;
+  background: transparent;
+  position: relative;
+  pointer-events: none; /* Prevent canvas from capturing mouse events */
+}
+
+.canvas-wrapper canvas {
+  display: block;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+@media (max-width: 1024px) {
+  .canvas-wrapper { height: 420px; }
+}
+
+@media (max-width: 768px) {
+  .canvas-wrapper { height: 300px; }
+}

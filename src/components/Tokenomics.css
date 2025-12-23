@@ -1,0 +1,292 @@
+ .tokenomics { 
+  position: relative; 
+  padding: 80px 0;
+}
+
+@keyframes float-blob {
+  0% { transform: translateY(0px) translateX(0px) scale(1); }
+  50% { transform: translateY(-30px) translateX(20px) scale(1.05); }
+  100% { transform: translateY(0px) translateX(0px) scale(1); }
+}
+
+@keyframes pan-grid {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+.blob-1 {
+  position: absolute;
+  top: 0%;
+  right: -15%;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(1, 26, 247, 0.12) 0%, transparent 70%);
+  filter: blur(100px);
+  border-radius: 50%;
+  animation: float-blob 18s ease-in-out infinite;
+}
+
+.blob-2 {
+  position: absolute;
+  bottom: 10%;
+  left: -15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(1, 26, 247, 0.1) 0%, transparent 70%);
+  filter: blur(100px);
+  border-radius: 50%;
+  animation: float-blob 22s ease-in-out infinite reverse;
+}
+
+.tokenomics-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: pan-grid 30s linear infinite;
+}
+
+.section-header { 
+  text-align: center; 
+  margin-bottom: 60px; /* Increased spacing */
+}
+
+.tokenomics-grid { 
+  display: grid; 
+  grid-template-columns: 1fr; /* Default to 1 column */
+  gap: 40px; 
+  align-items: start; 
+  margin-bottom: 40px;
+}
+
+.tokenomics-section { 
+  padding: 40px; 
+  border-radius: 24px; 
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.tokenomics-section h3 {
+  margin-bottom: 24px;
+  font-size: 28px;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.use-cases { 
+  display: flex;
+  flex-direction: column;
+  gap: 16px; 
+}
+
+.use-case-card { 
+  display: flex; 
+  gap: 20px; 
+  padding: 16px; 
+  border-radius: 12px; 
+  align-items: center; 
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.use-case-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(1, 26, 247, 0.4);
+  transform: scale(1.03);
+}
+
+.use-case-icon { 
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(1, 26, 247, 0.05);
+  color: #011af7;
+  transition: all 0.3s ease;
+}
+
+.use-case-card:hover .use-case-icon {
+  background: #011af7;
+  color: #fff;
+  box-shadow: 0 0 25px rgba(1, 26, 247, 0.5);
+  transform: scale(1.1);
+}
+
+.use-case-content h4 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.use-case-content p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.allocation-chart { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+}
+
+.allocation-item { 
+  width: 100%;
+  padding: 8px 0;
+  transition: background-color 0.3s ease;
+}
+
+.allocation-item:hover {
+  /* A very subtle hover effect for the rows */
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.allocation-bar-wrapper { 
+  width: 100%; 
+  height: 10px; 
+  background-color: rgba(0, 0, 0, 0.3); 
+  border-radius: 10px; 
+  overflow: hidden; 
+  margin-bottom: 8px;
+}
+
+.allocation-bar { 
+  height: 100%; 
+  border-radius: 10px;
+  --bar-color: #011af7; /* Hardcoded color */
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bar-color) 40%, transparent), var(--bar-color));
+  box-shadow: 0 0 20px var(--bar-color);
+}
+
+.allocation-label { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center;
+  font-size: 14px; 
+  color: rgba(255,255,255,0.8); 
+}
+
+.allocation-value {
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #011af7;
+}
+
+.tokenomics-info { 
+  margin-top: 40px; 
+}
+
+.info-grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+  gap: 24px; 
+}
+
+.info-item {
+  text-align: center;
+  /* padding: 20px; */
+  padding: 16px;
+  background:transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: all 0.3s ease;
+  border-radius: 16px; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* .info-item:hover {
+  transform: translateY(-5px);
+  background: rgba(1, 26, 247, 0.1);
+  border-left: 55px outset;
+  border-color: rgba(1, 26, 247, 0.4);
+  box-shadow: 0 0 30px #011af7;
+} */
+
+.info-item h4 { 
+  font-size: 14px; 
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 8px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-item p { 
+  font-size: 24px; 
+  font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif;
+  color: #011af7;
+  background: none;
+  -webkit-text-fill-color: #011af7;
+  text-shadow: 0 0 20px rgba(1, 26, 247, 0.8);
+  transition: all 0.3s ease;
+}
+
+.info-item:hover p {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+@media (min-width: 992px) {
+  .tokenomics-grid { 
+    grid-template-columns: 1fr 1fr;
+  } 
+}
+
+@media (max-width: 768px) {
+  .tokenomics-section {
+    padding: 24px;
+  }
+  .tokenomics-section h3 {
+    font-size: 24px;
+  }
+  .use-case-card {
+    gap: 15px;
+  }
+  .info-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .info-item p {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .use-cases {
+    grid-template-columns: 1fr;
+  }
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .tokenomics-section {
+    padding: 20px 16px;
+  }
+  .info-item {
+    padding: 12px 8px;
+  }
+  .info-item p {
+    font-size: 16px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .allocation-label {
+    font-size: 13px;
+    white-space: normal;
+  }
+}

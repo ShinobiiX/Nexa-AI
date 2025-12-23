@@ -1,0 +1,264 @@
+ .roadmap { 
+  position: relative; 
+}
+
+@keyframes float-blob {
+  0% { transform: translateY(0px) translateX(0px) scale(1); }
+  50% { transform: translateY(-30px) translateX(20px) scale(1.05); }
+  100% { transform: translateY(0px) translateX(0px) scale(1); }
+}
+
+@keyframes pan-grid {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+.roadmap-blob-1 {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(1, 26, 247, 0.15) 0%, transparent 70%);
+  filter: blur(100px);
+  border-radius: 50%;
+  animation: float-blob 20s ease-in-out infinite;
+}
+
+.roadmap-blob-2 {
+  position: absolute;
+  bottom: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(1, 26, 247, 0.1) 0%, transparent 70%);
+  filter: blur(100px);
+  border-radius: 50%;
+  animation: float-blob 24s ease-in-out infinite reverse;
+}
+
+.roadmap-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: pan-grid 30s linear infinite;
+}
+
+.section-header { 
+  text-align: center; 
+  margin-bottom: 30px; 
+}
+
+.roadmap-timeline { 
+  display: flex; 
+  gap: 50px; 
+  /* gap: 16px;  */
+  justify-content: center; 
+  align-items: center; 
+  margin-bottom: 20px; 
+  flex-wrap: wrap; 
+  position: relative;
+}
+
+/* Connecting line behind nodes */
+.roadmap-timeline::before {
+  content: '';
+  position: absolute;
+  top: 33px; /* Aligns with center of 50px dot + 8px padding */
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  z-index: 0;
+}
+
+.roadmap-node { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 8px; 
+  cursor: pointer; 
+  padding: 8px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  position: relative;
+  z-index: 1;
+}
+
+.roadmap-node.active .node-dot {
+  transform: scale(1.1);
+  box-shadow: 0 0 30px var(--active-color, rgba(0, 217, 255, 0.8));
+  border-color: var(--active-color);
+}
+
+.node-dot { 
+  width: 50px; 
+  height: 50px; 
+  border-radius: 50%; 
+  border: 1px solid rgba(255,255,255,0.1); 
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(5px);
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.node-dot-inner { 
+  width: 12px; 
+  height: 12px; 
+  border-radius: 50%; 
+  transition: all 0.3s ease;
+}
+
+.roadmap-node:hover .node-dot-inner {
+  transform: scale(1.5);
+}
+
+.node-label { 
+  text-align: center; 
+  transition: opacity 0.3s;
+  opacity: 0.7;
+}
+
+.roadmap-node.active .node-label,
+.roadmap-node:hover .node-label {
+  opacity: 1;
+}
+
+.node-quarter { 
+  font-size: 12px; 
+  display: block;
+  margin-bottom: 4px;
+  color: rgba(255,255,255,0.5); 
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.node-phase { 
+  font-size: 13px; 
+  font-weight: 700; 
+  letter-spacing: 0.5px;
+}
+
+.roadmap-details { 
+  margin-top: 40px; 
+  padding: 40px; 
+  border-radius: 24px; 
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.detail-header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  gap: 12px; 
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 20px;
+}
+
+.detail-header h3 { 
+  font-size: 24px; 
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.detail-phase { 
+  font-size: 14px; 
+  color: rgba(255,255,255,0.7); 
+  background: rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.detail-items { 
+  margin-top: 0; 
+  list-style: none; 
+  display: grid; 
+  gap: 16px; 
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.detail-items li { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; 
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.checkmark { 
+  background: linear-gradient(90deg, #00d9ff, #0099ff);
+  color: #000; 
+  padding: 6px 10px; 
+  border-radius: 10px; 
+  font-weight: 700; 
+}
+
+@media (max-width: 1024px) {
+  .roadmap-timeline {
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 16px;
+  }
+  .roadmap-node {
+    min-width: fit-content;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .roadmap-timeline {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .roadmap-timeline::before {
+    display: none; /* Hide connecting line on mobile wrap */
+  }
+  .node-dot {
+    width: 36px;
+    height: 36px;
+  }
+  .node-quarter {
+    font-size: 11px;
+  }
+  .node-phase {
+    font-size: 12px;
+  }
+  .roadmap-details { 
+    padding: 18px; 
+  }
+  .detail-header { 
+    flex-direction: column; 
+    gap: 8px; 
+  }
+  .detail-header h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .roadmap-timeline {
+    gap: 8px;
+  }
+  .node-dot {
+    width: 32px;
+    height: 32px;
+  }
+  .node-label {
+    font-size: 11px;
+  }
+  .roadmap-details { 
+    padding: 16px; 
+  }
+  .checkmark {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}
