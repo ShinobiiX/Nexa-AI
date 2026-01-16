@@ -59,7 +59,7 @@ const MissionVision = () => {
             <div className="mission-icon"> <RiFocus3Line size={80} color="#011af7 " /></div>
             <h3>Our Mission</h3>
             <p>
-              To bridge the gap between artificial intelligence and decentralized finance by delivering premium AI tools and education to developing nations.
+              To empower third-world countried by bridging  the gap between artificial intelligence and decentralized finance by delivering premium AI tools and education to developing nations.
             </p>
             <div className="accent-line"></div>
           </motion.div>
@@ -76,7 +76,8 @@ const MissionVision = () => {
             <div className="mission-icon"> <RiEyeLine size={80} color="#011af7 " /></div>
             <h3>Our Vision</h3>
             <p>
-              A future where every individual, regardless of location or socioeconomic status, has equal access to knowledge, opportunity, and financial independence through AI and Web3.
+              We believe everyone deserves equal access to knowledge, opportunity, and financial freedom, regardless of where they live or their background. Through AI and Web3, we aim to give people everywhere the same powerful tools and possibilities found in leading innovation hubs.
+              {/* Nexa AI is more than a tool. She is a mentor and guide, empowering people to discover their potential and step into Web3 as confident creators and leaders. */}
             </p>
             <div className="accent-line"></div>
           </motion.div>

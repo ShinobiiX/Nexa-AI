@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-scroll';
 import './Footer.css';
 import { RiTelegramLine, RiTwitterXLine, RiDiscordLine, RiMailLine } from 'react-icons/ri';
+import logo2 from '../assets/images/logo/logo2.png';
 
 const Footer = () => {
   const socialLinks = [
@@ -24,7 +25,7 @@ const Footer = () => {
       <div className="container">
         <div className="footer-top">
           <div className="footer-logo">
-            <span className="gradient-text">Nexa AI</span>
+            <img src={logo2} alt="Nexa AI" style={{ height: '30px', width: 'auto', cursor: 'pointer' }} />
           </div>
           <nav className="footer-nav">
             {navLinks.map((link, index) => (

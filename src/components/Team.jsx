@@ -17,16 +17,16 @@ const Team = () => {
       bio: 'Samson U. Vinci is the visionary & strategist shaping Nexa AI\’s mission and long-term direction.With a deep belief in the power of decentralization, he founded Nexa AI to bridge innovation with real-world impact.  ',
     },
     {
+      name: 'Shinobii X',
+      role: 'Co-Founder & TechOps Lead',
+      imgSrc: team2,
+      bio: 'Shinobii oversees the technical operations and infrastructure efficiency of Nexa AI. His expertise spans blockchain systems, automation, and cross-chain integrations, ensuring the project runs with seamless precision.',
+    },
+    {
       name: 'Freyr',
       role: 'CFO Assisstant',
       imgSrc: team3,
       bio: 'Freyr supports the project’s financial coordination and resource management, ensuring transparency and accountability across every operational process with a strong analytical mindset and attention to detail.',
-    },
-    {
-      name: 'Shinobii X',
-      role: 'TechOps Lead',
-      imgSrc: team2,
-      bio: 'Shinobii oversees the technical operations and infrastructure efficiency of Nexa AI. His expertise spans blockchain systems, automation, and cross-chain integrations, ensuring the project runs with seamless precision.',
     },
     {
       name: 'Amazing',

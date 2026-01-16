@@ -3,6 +3,7 @@ import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Link } from 'react-scroll';
 import { FiMenu, FiX } from 'react-icons/fi';
 import './Navigation.css';
+import logo1 from '../assets/images/logo/logo1.png';
 
 const Navigation = ({ onLaunchApp }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +46,7 @@ const Navigation = ({ onLaunchApp }) => {
       >
         <div className="container navbar-container">
           <motion.div className="logo" whileHover={{ scale: 1.1 }}>
-            <span className="gradient-text" style={{ fontSize: '28px', fontWeight: 'bold' }}>Nexa AI</span>
+            <img src={logo1} alt="Nexa AI" style={{ height: '40px', width: 'auto' , cursor: 'pointer'}} />
           </motion.div>
   
           <div className="nav-links">

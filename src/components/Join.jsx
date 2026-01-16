@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import './Join.css';
-import { RiRocketLine, RiTeamLine } from 'react-icons/ri';
+import { RiRocketLine, RiTeamLine, RiTimeLine } from 'react-icons/ri';
 
 const Join = ({ onLaunchApp }) => {
   return (
@@ -42,6 +42,16 @@ const Join = ({ onLaunchApp }) => {
             >
               <RiTeamLine />
               Join Community
+            </motion.a>
+            <motion.a
+              href="https://docs.google.com/forms/u/7/d/e/1FAIpQLSeUWXTNm3aIYN8ccKZC-8frhccQXUHd1k0k9ElbsY7DyK50qg/viewform?usp=send_form"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cta-button secondary"
+              whileHover={{ y: -5, boxShadow: '0 10px 30px rgba(1, 26, 247, 0.4)' }}
+            >
+              <RiTimeLine />
+              Join Waitlist
             </motion.a>
           </div>
         </motion.div>

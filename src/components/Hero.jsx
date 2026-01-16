@@ -64,7 +64,7 @@ const Hero = ({ onEnterApp }) => {
                 backgroundSize: '200% 200%',
               }}
             >
-              Empowering Global Access to AI & DeFi
+              Bridging Global Access to DeFi  through AI
             </motion.span>
           </motion.h1>
 
@@ -92,7 +92,7 @@ const Hero = ({ onEnterApp }) => {
         >
           <motion.div className="hero-ctas" variants={itemVariants}>
             <motion.button className="btn btn-primary" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={onEnterApp}>
-              Enter Nexa AI
+              Explore Nexa AI
             </motion.button>
             <motion.a
               href={whitepaper}
@@ -104,7 +104,7 @@ const Hero = ({ onEnterApp }) => {
             >
               Whitepaper
             </motion.a>
-            <motion.a
+            {/* <motion.a
               href="https://docs.google.com/document/d/1KHgO2gaZH0xW0XZigzuoIPYx5qXK88dKSbx_3_gyx_E/edit?usp=drivesdk"
               className="btn btn-secondary"
               whileHover={{ scale: 1.05 }}
@@ -112,7 +112,7 @@ const Hero = ({ onEnterApp }) => {
               style={{ textDecoration: 'none' }}
             >
               Pitchdeck
-            </motion.a>
+            </motion.a> */}
           </motion.div>
 
           <motion.div className="hero-stats" variants={itemVariants}>

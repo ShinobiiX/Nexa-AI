@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import './ComingSoon.css';
-import { RiRocketLine, RiTwitterXLine, RiTelegramLine, RiDiscordLine } from 'react-icons/ri';
+import { RiTwitterXLine, RiTelegramLine, RiDiscordLine, RiArrowLeftLine } from 'react-icons/ri';
+import logo1 from '../assets/images/logo/logo1.png';
+
 
 const ComingSoon = () => {
   return (
@@ -20,8 +22,7 @@ const ComingSoon = () => {
           transition={{ duration: 0.8 }}
         >
           <div className="logo-badge">
-            <RiRocketLine size={24} />
-            <span>Nexa AI</span>
+            <img src={logo1} alt="Nexa AI" style={{ height: '40px', width: 'auto' }} />
           </div>
           
           <h1 className="coming-soon-title">
@@ -39,6 +40,32 @@ const ComingSoon = () => {
             <a href="https://discord.com/invite/ucK2Bx8xWT" target="_blank" rel="noopener noreferrer"><RiDiscordLine size={24} /></a>
           </div>
           
+          <motion.a
+            href="/"
+            className="back-home-link"
+            whileHover={{ scale: 1.05, boxShadow: '0 10px 25px rgba(1, 26, 247, 0.5)' }}
+            whileTap={{ scale: 0.95 }}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              marginTop: '30px',
+              padding: '12px 24px',
+              background: '#011af7',
+              color: '#fff',
+              borderRadius: '12px',
+              textDecoration: 'none',
+              fontSize: '15px',
+              fontWeight: '600',
+              cursor: 'pointer',
+              boxShadow: '0 4px 15px rgba(1, 26, 247, 0.3)',
+              border: '1px solid rgba(255, 255, 255, 0.1)'
+            }}
+          >
+            <RiArrowLeftLine />
+            Back to Home
+          </motion.a>
+
           <p className="copyright">&copy; {new Date().getFullYear()} Nexa AI. All Rights Reserved.</p>
         </motion.div>
       </div>
